@@ -4,7 +4,7 @@ Act as a senior Chrome Extension engineer, automation specialist, frontend archi
 
 I want you to build a fully functional, premium-quality Chrome extension called **AI Content Studio**.
 
-This is not a basic prompt automation tool. It is a complete content production workspace that uses Google Flow (flow.google.com) as its image-generation engine.
+This is not a basic prompt automation tool. It is a complete content production workspace that uses Google Flow (flow\.google.com) as its image-generation engine.
 
 The extension will automate image generation, download and organize generated images, manage carousel projects, replace individual images, and provide an integrated video editor that exports genuine MP4 videos.
 
@@ -39,6 +39,7 @@ This is the simplest workflow.
 I want to generate batches of individual images.
 
 Examples:
+
 - 10 images
 - 30 images
 - 50 images
@@ -71,13 +72,13 @@ PROMPT 01
 
 Create a detailed professional editorial photograph...
 
----PROMPT---
+\---PROMPT---
 
 PROMPT 02
 
 Create a cinematic portrait with natural lighting...
 
----PROMPT---
+\---PROMPT---
 
 PROMPT 03
 
@@ -129,6 +130,7 @@ Automatically download each completed image.
 Do not make me manually download 50 images.
 
 Each image must be stored with:
+
 - Original prompt
 - Sequence number
 - Category
@@ -289,6 +291,7 @@ Do not use MediaRecorder with WebM output and simply rename the file to .mp4.
 Research reliable browser-based MP4 encoding methods.
 
 Investigate:
+
 - WebCodecs
 - FFmpeg.wasm
 - Other reliable open-source browser-based video encoding solutions.
@@ -318,12 +321,14 @@ Inside it, organize everything into sensible subfolders.
 Suggested structure:
 
 AI Content Studio/
- 
+
 - Single Images/
+
   - Women/
   - Men/
 
 - Carousels/
+
   - Project 001/
     - Slides/
     - Prompts/
@@ -331,14 +336,18 @@ AI Content Studio/
   - Project 002/
 
 - Videos/
+
   - Project 001/
     - Source Images/
     - Audio/
     - Exports/
 
 - Music/
+
 - Voiceovers/
+
 - Exports/
+
 - Project Backups/
 
 You can improve this structure if necessary.
@@ -702,6 +711,6 @@ The most important things are:
 
 If a feature is technically difficult, investigate alternatives and explain the trade-offs. Do not silently remove it.
 
-If something is impossible through the available browser APIs, explain exactly why and propose the closest practical implementation.
+
 
 Build this as a real software product, not a demonstration.
