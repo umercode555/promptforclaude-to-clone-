@@ -1,716 +1,341 @@
-# PROJECT: AI CONTENT STUDIO — CHROME EXTENSION
-
-Act as a senior Chrome Extension engineer, automation specialist, frontend architect, and video-editing software developer.
-
-I want you to build a fully functional, premium-quality Chrome extension called **AI Content Studio**.
-
-This is not a basic prompt automation tool. It is a complete content production workspace that uses Google Flow (flow\.google.com) as its image-generation engine.
-
-The extension will automate image generation, download and organize generated images, manage carousel projects, replace individual images, and provide an integrated video editor that exports genuine MP4 videos.
-
-Your job is to understand the complete requirements, research the technical possibilities, design the architecture, and implement the actual working product.
-
-Do not build a superficial UI prototype with buttons that do nothing.
-
+FIRST SUMMARIZE THIS PROMPT INTO YOUR BACKEND SO U DONT WASTE TOKENS# PROJECT: AI CONTENT STUDIO — CHROME EXTENSION
+Act as a senior Chrome Extension engineer, frontend architect, browser automation developer, and video-editing software developer.
+Build a fully functional, premium-quality Chrome extension called **AI Content Studio**.
+This is a complete content production workspace using Google Flow (flow.google.com) as its image-generation engine.
+It must support:
+- Single image production.
+- Carousel production.
+- Image replacement.
+- Automatic image downloading and organization.
+- Permanent local storage.
+- Pause, resume and recovery.
+- An integrated video editor with genuine MP4 export.
+Do not build a superficial UI prototype. All controls must work.
 ---
-
 # 1. CORE CONCEPT
-
-My workflow is simple:
-
-1. I write or obtain image prompts using ChatGPT, Claude, DeepSeek, or another AI.
-2. I open Google Flow and select the project I want to work in.
-3. I open the Chrome extension.
-4. I choose what type of content I want to produce.
-5. I paste my prompts.
-6. I press Start.
-7. The extension automatically enters prompts into Google Flow, generates images, downloads them, and organizes everything in its own dashboard and on my computer.
-
-I am responsible for writing the prompts and deciding what content to create.
-
-The extension is responsible for executing the workflow, downloading, organizing, storing, and managing the generated content.
-
-There must be three primary production workflows.
-
+My workflow:
+1. I write prompts using ChatGPT.
+2. I open Google Flow myself.
+3. I select and open the Flow project myself.
+4. I open the extension.
+5. I choose the production type.
+6. I paste my batch of prompts into the extension.
+7. I press Start.
+8. The extension takes each prompt, pastes it into Google Flow using keyboard input, one at a time, and processes the batch.
+I am responsible for writing prompts and choosing the Flow project and its generation settings.
+The extension is responsible for prompt entry, tracking, downloading, organizing and managing the generated content.
+**IMPORTANT: KEEP GOOGLE FLOW AUTOMATION EXTREMELY SIMPLE.**
+Do not build complicated automation that tries to understand and operate every part of Google Flow.
+The primary interaction required is simply entering prompts into the existing Flow prompt input using keyboard paste.
 # 2. WORKFLOW ONE: SINGLE IMAGE GENERATION
-
-This is the simplest workflow.
-
-I want to generate batches of individual images.
-
-Examples:
-
-- 10 images
-- 30 images
-- 50 images
-- 100 images
-
-### Categories
-
-For single-image production, provide two categories:
-
+Provide two categories:
 - Women
 - Men
-
-When I select Women, all generated images belong to the Women library.
-
-When I select Men, all generated images belong to the Men library.
-
+I can generate batches of 10, 30, 50, 100 or more images.
 ### Prompt input
-
-I will paste all my prompts into a large text area.
-
-The extension must understand where one prompt ends and another begins.
-
-Use this exact separator:
-
+Provide a large text area.
+I will paste multiple prompts separated by this exact delimiter:
 `---PROMPT---`
-
 Example:
-
 PROMPT 01
-
 Create a detailed professional editorial photograph...
-
-\---PROMPT---
-
+---PROMPT---
 PROMPT 02
-
 Create a cinematic portrait with natural lighting...
-
-\---PROMPT---
-
+---PROMPT---
 PROMPT 03
-
 Create a professional fashion photograph...
-
 The extension must:
-
-- Split prompts using the exact separator.
+- Split prompts using the exact delimiter.
 - Count the prompts.
-- Display something like "50 prompts detected".
+- Display "50 prompts detected".
 - Reject empty prompts.
-- Allow me to start immediately.
-
-IMPORTANT: Do not force me to review all 50 prompts in a separate confirmation screen. I have already reviewed them before pasting.
-
-Provide a small copyable example/template of the required prompt format so I can give it to ChatGPT or DeepSeek when requesting batches of prompts.
-
-### Generation automation
-
-After I press Start:
-
-1. Locate the Google Flow tab and the active project.
-2. Enter the first prompt.
-3. Start image generation.
-4. Detect when generation has actually completed.
-5. Identify and download the correct generated image.
-6. Save it locally.
-7. Associate it with its original prompt and sequence number.
-8. Continue with the next prompt.
-
-Only one prompt should be processed at a time.
-
-Do not depend entirely on an arbitrary fixed 10–15-second delay. Detect actual generation completion wherever possible, with sensible timeouts and retry handling.
-
-The extension must maintain the original sequence:
-
-Image 01 = Prompt 01
-Image 02 = Prompt 02
-Image 03 = Prompt 03
-
-And so on.
-
-Google Flow displays generated images in chronological order, with earlier generations appearing lower in the project. Investigate its actual interface and use reliable identification rather than assuming that the newest image is always in a particular screen position.
-
+- Allow immediate starting.
+Provide a copyable prompt-format template that I can give to ChatGPT or DeepSeek.
+### SIMPLE GOOGLE FLOW PROMPT ENTRY — CRITICAL
+This is the most important implementation instruction.
+I have already opened Google Flow and selected the project myself.
+The extension does NOT need to select anythig, the moment i click start it should start pasting prompt one by one .
+I will handle all those things manually before starting the workflow.
+**The extension only needs to enter the prompts.**
+The workflow should be this simple:
+1. You save your prompts in the extension.
+2. You open Google Flow yourself, select your project and settings, then press Start in the extension.
+3. The extension takes the saved prompts and starts processing them.
+4. Every 20 seconds, it pastes the next prompt and triggers generation.
+5. Images download in the background while the next prompts are being submitted. It does not wait for one image to finish downloading before submitting the next prompt.
+The dashboard should show live progress: current phase, prompts submitted, images downloaded, failed items, elapsed time and a running timer.
+The prompt must be pasted as complete text, preserving punctuation, line breaks and formatting.
+Use the simplest reliable keyboard-based implementation.
+Do not build elaborate DOM automation that tries to navigate Flow or select different controls.
+Do not simulate complicated mouse movements.
+Do not attempt to change Flow settings automatically.
+The extension should behave like a simple keyboard assistant that pastes my prompts into the already-open Flow project.
+If the prompt field cannot be found or focused, stop and show a clear error instead of attempting random interactions. i think you should be able to find easily lok in google.flow.com
+### Generation sequence
+Process one prompt at a time. like pasting one prompt then 12-15 second then paste another prompt, in that time the previous iamge will be downloaded by u.
+Maintain this exact relationship:
+- Image 01 = Prompt 01
+- Image 02 = Prompt 02
+- Image 03 = Prompt 03
 ### Downloading
-
-Automatically download each completed image.
-
-Do not make me manually download 50 images.
-
-Each image must be stored with:
-
-- Original prompt
-- Sequence number
-- Category
-- Generation status
-- Local file reference
-- Creation date
-
+After generation, automatically download the correct image. 
+Save:
+- Original prompt.
+- Sequence number.
+- Category.
+- Generation status.
+- Local file reference.
+- Creation date.
+Do not make me manually download each image.
 # 3. WORKFLOW TWO: CAROUSEL GENERATION
-
-This is a separate production mode.
-
 A carousel is one complete social media post containing multiple slides.
-
 Example:
-
 Project: How to Make Roti
-
 Prompt 01 = Slide 01
 Prompt 02 = Slide 02
 Prompt 03 = Slide 03
 ...
 Prompt 20 = Slide 20
-
-All 20 images belong to the same carousel.
-
+All slides belong to one carousel project. and in that i should see multple folders. 3 folders in caraoul project means 3 carasoules sepearte i have to post
 ### Workflow
-
 1. Select Carousel.
-2. Paste the prompts using the same separator format.
-3. Display the number of detected prompts.
+2. Paste prompts using the same delimiter.
+3. Display the detected prompt count.
 4. Start generation.
-5. Generate slides sequentially.
-6. Maintain their original numbering and order.
-7. Download the complete Google Flow project when the batch finishes.
-
-Google Flow has a three-dot menu with a Download Project option. Investigate the actual interface and implement this functionality.
-
-If Download Project produces a ZIP archive, download it, extract its images, and associate the correct images with their original slide numbers.
-
-Keep the original ZIP as an optional project backup.
-
-The dashboard must show the extracted individual slides in the correct order.
-
+5. Enter prompts sequentially using the same simple keyboard-paste method described above.
+6. Track and download the generated slides.
+7. Maintain their original numbering.
+### Download Project
+Google Flow has a three-dot menu with a Download Project option.
+Investigate how this currently works.
+When the carousel is complete, download the project if possible.
+If it produces a ZIP archive:
+- Download the ZIP.
+- Extract its images.
+- Associate images with their original slide numbers.
+- Keep the original ZIP as an optional backup.
+Do not assume the ZIP structure. Inspect the actual downloaded archive.
 ### Carousel dashboard
-
 Display all slides in an attractive gallery.
-
 Each slide must have:
-
-- Slide number
-- Image preview
-- Original prompt
-- Replace button
-- Download option
-- Prompt editing option
-
+- Slide number.
+- Image preview.
+- Original prompt.
+- Replace button.
+- Download option.
+- Prompt editing option.
 ### Replace individual slides
-
-This is an extremely important feature.
-
-Suppose I generated 20 slides, but I dislike slide 07.
-
-I click Replace on slide 07.
-
-The extension must retrieve the exact original prompt associated with slide 07.
-
-Give me two possibilities:
-
-1. Use the original prompt.
-2. Edit the prompt before regenerating.
-
-I should also be able to select multiple slides and regenerate them together.
-
-For example, I select slides 03, 07, 12, and 15 and click Regenerate Selected.
-
-The extension should process those prompts sequentially.
-
-When replacement images are ready, they must occupy their original positions.
-
-Slide 07 must remain slide 07.
-
-Do not rearrange the other slides.
-
-Do not overwrite the original image until the replacement has been successfully downloaded and saved.
-
-Keep a replacement history where practical so I can recover an earlier version.
-
-### Important
-
-If Google Flow does not expose a reliable way to regenerate a specific prompt automatically, provide a practical fallback:
-
+Suppose I generated 20 slides and dislike slide 07.
+When I click Replace:
+1. Retrieve the original prompt for slide 07.
+2. Show the prompt.
+3. Let me use the original or edit it.
+4. Allow regeneration using the same simple keyboard-paste process.
+5. Download the replacement.
+6. Put the replacement in position 07.
+The other slides must remain untouched.
+Support selecting multiple slides for regeneration.
+Keep replacement history where practical.
+If automatic regeneration is not reliable, provide a manual fallback:
 - Show the exact prompt.
-- Provide a Copy Prompt button.
-- Allow me to manually paste it into Flow.
-- Allow me to import or assign the replacement image to its original slide position.
-
-Do not pretend that an unsupported automation capability works.
-
+- Copy Prompt button.
+- Let me manually paste it into Flow.
+- and when the image is made, extension recognzie oh its same prompt which user re enter mnaully because he didnt like the first result. then just place the dwownloade image in that 7th number image box.
 # 4. WORKFLOW THREE: IMAGE-TO-VIDEO EDITOR
-
-Build an actual video editor inside the extension.
-
-Generated images from the library should be selectable and importable into this editor.
-
-I want to turn multiple images into a proper video.
-
+Build an actual video editor inside the extension.  this is similar to carasoul. the only differncen is that all the iamges downloaded one by one go into this video editior , bascially we are adding images, and then we will play video it will show all thsoe iamges on by one.
+Allow me to import images from my image library.
 ### Timeline
-
-Provide a visual timeline containing image clips in sequence.
-
-Features:
-
-- Add images.
-- Remove images.
-- Rearrange images.
-- Drag and drop to reorder.
-- Preview individual images.
-- Set the duration of each image.
-- Adjust individual durations.
-- Select multiple images.
-- Change the duration of selected images.
-- Change the duration of ALL images simultaneously.
-
-For example, if I have 30 images and want each to display for 4 seconds, I should be able to apply 4 seconds to all 30 images with one action.
-
+Support:
+- Adding images.
+- Removing images.
+- Rearranging images.
+- Drag-and-drop ordering.
+- Individual image duration.
+- Global duration adjustment.
+- Selecting multiple images.
+- Changing selected images' durations together.
+- Video preview.
+For example, I should be able to set all 30 images to four seconds with one action.
 ### Audio
-
-Allow me to:
-
-- Import background music.
-- Import voiceover audio.
-- Add multiple audio tracks where feasible.
-- Adjust audio volume.
-- Trim audio.
-- Control audio placement.
-- Preview the video with audio.
-
-### Video preview
-
-Provide a proper preview player.
-
-I should be able to play, pause, and inspect the final video before exporting.
-
+Allow:
+- Background music mp3 upoload
+- Multiple audio tracks where feasible.
+- Volume adjustment.
+- Audio trimming.
+- Audio placement.
+- Audio preview.
 ### MP4 EXPORT — ABSOLUTE REQUIREMENT
-
-The final exported video MUST be MP4.
-
+Final video MUST be genuine MP4.
 Preferred encoding:
-
-- Video: H.264
-- Audio: AAC
-- Container: MP4
-
-WEBM IS NOT AN ACCEPTABLE FINAL EXPORT FORMAT.
-
-Do not use MediaRecorder with WebM output and simply rename the file to .mp4.
-
-Research reliable browser-based MP4 encoding methods.
-
-Investigate:
-
-- WebCodecs
-- FFmpeg.wasm
-- Other reliable open-source browser-based video encoding solutions.
-
-Study actual GitHub implementations, inspect their source code, dependencies, compatibility, and licensing.
-
-Use the most practical and reliable approach.
-
-If native MP4 encoding is unavailable, use an appropriate FFmpeg-based fallback.
-
-If MP4 encoding fails, display a clear error. Never silently export WebM.
-
-The final MP4 must play on Android phones, Windows computers, and major social platforms.
-
+- H.264 video.
+- AAC audio.
+- MP4 container.
+**WEBM IS NOT ACCEPTABLE.**
+Never rename a WebM file to .mp4.
+Research:
+- WebCodecs.
+- FFmpeg.wasm.
+- Other reliable browser-based MP4 encoding solutions.
+Inspect real GitHub implementations, source code, dependencies.
+If native MP4 encoding is unavailable, use an appropriate FFmpeg fallback.
+If MP4 export fails, show an error. Never silently export WebM.
 # 5. PERMANENT STORAGE: COMPUTER + EXTENSION
-
-This is a critical requirement.
-
-I want the extension to have its own persistent image and project library, AND I want the actual files stored on my computer.
-
 Create one main folder:
-
 AI Content Studio/
-
-Inside it, organize everything into sensible subfolders.
-
 Suggested structure:
-
 AI Content Studio/
-
 - Single Images/
-
   - Women/
   - Men/
-
 - Carousels/
-
   - Project 001/
     - Slides/
     - Prompts/
     - Original ZIP/
-  - Project 002/
-
 - Videos/
-
   - Project 001/
     - Source Images/
     - Audio/
     - Exports/
-
 - Music/
-
 - Voiceovers/
-
 - Exports/
-
 - Project Backups/
-
-You can improve this structure if necessary.
-
-### Storage requirements
-
-- Ask me to select or create the main folder during initial setup.
-- Save generated images directly to the correct subfolder.
-- Save video exports as MP4.
-- Keep project metadata and original prompts.
-- Preserve image numbering.
-- Preserve carousel ordering.
-- Keep everything accessible from the extension dashboard.
-- Maintain a database/index so the extension can locate files.
-- Handle missing files and permission problems gracefully.
-
-Investigate Chrome's File System Access API and other suitable approaches.
-
-Do not assume that an extension can freely access arbitrary computer folders without permission.
-
-If directory access permissions expire, provide a simple reconnect option.
-
-The extension must not rely exclusively on temporary browser memory or temporary download URLs.
-
-# 6. WORKFLOW INTERRUPTION, PAUSE AND RESUME
-
-This is another critical requirement.
-
-Suppose I start generating 50 images.
-
-Six images finish successfully.
-
-The seventh image is being generated.
-
-Then my laptop shuts down because its battery runs out.
-
-Or I accidentally close Chrome.
-
-When I reopen Chrome, I must not lose the workflow.
-
-### Persistent recovery
-
-Save workflow state continuously.
-
+The extension must also maintain its own persistent library and project database.
+Requirements:
+- Select the main folder during initial setup.
+- Save actual image files locally.
+- Save videos as MP4.
+- Preserve original prompts.
+- Preserve numbering and carousel order.
+- Maintain project metadata.
+- Handle missing files and permissions.
+- Provide a reconnect option if folder permissions expire.
+Investigate Chrome's File System Access API and suitable alternatives.
+Do not rely exclusively on temporary browser storage.
+# 6. PAUSE, RESUME AND RECOVERY
+The workflow must survive Chrome closure, laptop shutdown and battery failure.
+Example:
+I start 50 images.
+Six are successfully generated and saved.
+The seventh is interrupted.
+When I reopen Chrome, restore the workflow and display a Resume button.
 Remember:
-
-- Original prompts
-- Total prompt count
-- Completed images
-- Downloaded files
-- Current image number
-- Pending prompts
-- Failed generations
-- Current production category
-- Active Flow project information
-- Carousel slide positions, where applicable
-
-When Chrome opens again, restore the interrupted workflow in the dashboard.
-
-Show a Resume button.
-
-Do not automatically restart generation.
-
-When I click Resume, continue from the first unfinished image.
-
-Never regenerate images that were successfully downloaded and saved.
-
-If an image was generating when the laptop shut down, check whether it completed in Flow before deciding to retry it. Avoid accidental duplicate generations.
-
-### Manual controls
-
+- All original prompts.
+- Total prompt count.
+- Completed images.
+- Downloaded files.
+- Current image number.
+- Pending prompts.
+- Failed generations.
+- Category.
+- Flow project information.
+- Carousel positions.
+When I click Resume:
+- Continue from the first unfinished image.
+- Never regenerate successfully saved images.
+- Check whether an interrupted generation already completed in Flow before retrying.
 Provide:
-
-- Start
-- Pause
-- Resume
-- Cancel
-
-Pause should preserve all progress and stop starting new generations. Handle an in-progress generation safely.
-
-Cancel should ask for confirmation and must not silently delete already completed images.
-
-### Browser usage
-
-I must be able to use other Chrome tabs normally while the workflow runs.
-
-I should not have to keep Google Flow in the foreground.
-
-The extension must continue monitoring and controlling the Flow tab in the background whenever Chrome and the relevant tab remain available.
-
-If the Flow tab is accidentally closed, preserve the workflow and explain that the project needs to be reopened before resuming.
-
-IMPORTANT: Chrome cannot run an extension workflow while Chrome itself is completely closed or the laptop is powered off. The requirement is reliable recovery after reopening.
-
-# 7. GOOGLE FLOW AUTOMATION
-
-Google Flow is the external image-generation engine.
-
-The extension must interact with the actual Flow website.
-
-Investigate the current interface before implementation.
-
-Understand:
-
-- Prompt input field
-- Generate button
-- Generation states
-- Completed image elements
-- Image identification
-- Download controls
-- Three-dot project menu
-- Download Project functionality
-- ZIP structure, if applicable
-
-Prefer reliable visible webpage interaction through content scripts and supported browser extension APIs.
-
-Use appropriate selectors, state detection, retry logic and error handling.
-
-Avoid brittle implementations based on fixed screen coordinates.
-
-Do not assume that an undocumented private endpoint will remain available.
-
-The extension should perform the necessary visible UI interactions and should not require me to manually enter every prompt.
-
-Do not make false claims that automation is undetectable or guaranteed to avoid platform restrictions.
-
+- Start.
+- Pause.
+- Resume.
+- Cancel.
+Pause must preserve progress and stop starting new generations safely.
+Cancel must not delete completed images.
+I must be able to use other Chrome tabs normally while generation continues.
+If Chrome closes or the laptop shuts down, restore the workflow after reopening.
+If the Flow tab is missing, ask me to reopen the correct Flow project before resuming.
+Do not automatically resume without my clicking Resume.
+# 7. GOOGLE FLOW INTERACTION — KEEP IT SIMPLE
+This section overrides any previous interpretation of complicated Flow automation.
+The extension is NOT supposed to operate Google Flow like an autonomous agent.
+I will manually:
+- Open Google Flow.
+- Open the correct project.
+- 
+- Configure everything necessary.
+The extension only handles:
+1. Finding the prompt input.
+2. Focusing it.
+3. Pasting the current prompt through keyboard input.
+4. Triggering generation through the simplest reliable normal action.
+5. Waiting for generation completion.
+6. Downloading the resulting image.
+Use reliable selectors and keyboard input for the  task.
+If Flow's interface changes, stop safely and report the problem so i can copy error and paste into claude so he can fix it.
+Preserve the workflow state so I can fix the issue and resume.
 # 8. CENTRAL DASHBOARD
-
-The extension needs a beautiful central dashboard.
-
-It should feel like professional creative software, not a generic AI-generated website.
-
 Provide navigation for:
-
-- Home
-- Single Images
-- Carousels
-- Video Editor
-- Image Library
-- Exports
-- Settings
-
-### Home dashboard
-
-Show:
-
-- Recent production batches
-- Recent images
-- Recent carousel projects
-- Recent videos
-- Active or paused workflow
-- Overall generation progress
-- Quick access to existing projects
-
-### Image library
-
-Images should be displayed in an attractive gallery.
-
-Allow me to:
-
+- Home.
+- Single Images.
+- Carousels.
+- Video Editor.
+- Image Library.
+- Exports.
+- Settings.
+Home dashboard:
+- Recent batches.
+- Recent images.
+- Recent carousels.
+- Recent videos.
+- Active workflow.
+- Progress.
+- Quick project access.
+Image library:
 - Open images.
-- View them at larger sizes.
-- Download individual images.
-- See original prompts.
-- Replace images.
+- Preview images.
+- Download.
+- View original prompts.
+- Replace.
 - Filter by category.
-- Search projects.
-- Sort by creation date.
-- Select multiple images.
-
-The dashboard must always reflect the actual files and project state.
-
-# 9. AUTOMATIC SOCIAL MEDIA PUBLISHING — FUTURE-READY
-
-I eventually want to publish generated images and carousels automatically to Instagram and Facebook.
-
-Investigate Meta's official publishing APIs, supported account types, permissions, scheduling capabilities and limitations.
-
-Design the extension's data structure so that publishing integration can be added later.
-
-Do not implement unreliable hacks or pretend that GitHub Actions can independently publish content without the necessary authentication and API access.
-
-Keep publishing as a separate, optional module.
-
-My immediate priority is image generation, storage, carousel management and video editing.
-
-# 10. DESIGN AND USER INTERFACE
-
-This is extremely important.
-
-I want a premium, polished, professional interface.
-
-### Visual direction
-
-- Google Sans or an appropriate available Google Sans font.
-- Beautiful typography.
-- Excellent spacing.
-- Carefully selected color palette.
+- Search.
+- Sort by date.
+- Multi-select.
+#9. DESIGN AND USER INTERFACE
+Build a premium, polished creative application.
+Visual direction:
+- Google offical font which google himself use in gemini and other apps.
+- Carefully selected colors.
 - Refined glass effects.
 - Subtle gradients.
 - Smooth transitions.
-- High-quality icons.
+- High-quality icons no emojis in app.
 - Beautiful image galleries.
-- Well-designed buttons and controls.
-- Professional timeline editor.
-
-Support both:
-
-- Dark mode
-- Light mode
-
-Both modes must be designed properly.
-
-Avoid generic purple AI gradients, excessive glowing borders, unnecessary animations, and the typical AI-dashboard appearance.
-
-The interface should feel like a mature creative application.
-
-Do not sacrifice usability for decoration.
-
-The interface must work at different browser window sizes.
-
-# 11. TECHNICAL ARCHITECTURE AND RESEARCH
-
-Before making implementation decisions, investigate the technical requirements.
-
-Study:
-
-1. Chrome Manifest V3 extension architecture.
-2. Content scripts and background service workers.
-3. Persistent state management.
-4. IndexedDB.
-5. File System Access API.
-6. Google Flow's current DOM and generation workflow.
-7. Reliable image downloading.
-8. ZIP extraction.
-9. Browser-based video editing.
-10. H.264/AAC MP4 encoding.
-11. Existing open-source GitHub projects.
-
-For GitHub research:
-
-- Find real repositories.
-- Verify that they exist.
-- Inspect their source code.
-- Check their licenses.
-- Check their compatibility.
-- Identify reusable components.
-- Do not blindly copy entire projects.
-- Prefer actively maintained and well-documented implementations.
-
-Choose an architecture that is reliable, maintainable and suitable for a Chrome extension.
-
-Use a local database for project metadata and persistent workflow state.
-
-Use local filesystem storage for actual media files.
-
-The extension should have a clear separation between:
-
-- UI
-- Google Flow automation
-- Workflow queue
-- Download manager
-- Storage manager
-- Project management
-- Video editor
-- Export engine
-
-# 12. DEVELOPMENT RULES
-
-Do not rush into writing hundreds of lines of code before understanding the system.
-
-First inspect the available project files and development environment.
-
-If an existing codebase is provided, preserve useful existing functionality rather than unnecessarily rebuilding everything.
-
-Then:
-
-1. Write a concise technical architecture.
-2. Identify technical risks and browser limitations.
-3. Identify the best libraries and GitHub references.
-4. Define the project folder structure.
-5. Implement the extension in manageable phases.
-6. Test each workflow.
-7. Fix bugs before moving to the next phase.
-
-Prioritize actual functionality over visual mockups.
-
-Do not create buttons that merely look functional.
-
-Do not use fake images or hardcoded generation results to simulate success.
-
-Show accurate progress and error states.
-
-Implement proper logging so automation failures can be diagnosed.
-
-# 13. ACCEPTANCE TESTS
-
-The project is not complete until these scenarios work:
-
-**Test 1: Single image batch**
-
-Paste 10 prompts, select Women, start, and verify that all 10 images are generated, downloaded and correctly numbered.
-
-**Test 2: Men category**
-
-Generate a separate batch and verify that all images are saved in the Men folder.
-
-**Test 3: Carousel**
-
-Generate 10 slides and verify that all images are in the correct order, with their original prompts available.
-
-**Test 4: Replace slide**
-
-Replace slide 07 and verify that the new image occupies position 07 without modifying other slides.
-
-**Test 5: Multiple replacements**
-
-Select several slides and regenerate them sequentially.
-
-**Test 6: Interruption**
-
-Generate six images, interrupt the seventh, close Chrome, reopen it and verify that the workflow can resume without regenerating the first six.
-
-**Test 7: Pause and resume**
-
-Pause a running batch, verify that progress is preserved, and resume it.
-
-**Test 8: Background operation**
-
-Start generation and browse other Chrome tabs. Verify that the workflow continues.
-
-**Test 9: Permanent storage**
-
-Close Chrome, reopen it and verify that previous images and projects remain accessible.
-
-**Test 10: Video editor**
-
-Import images, change individual and global durations, add music and voiceover, and export an MP4.
-
-Verify that the output is genuinely H.264/AAC MP4 and not WebM renamed to MP4.
-
+- Professional video timeline.
+Support dark and light modes.
+The application should look like cool. use glowing effects.
+# 11. TECHNICAL RESEARCH
+Investigate:
+8. Google Flow's current prompt input and generation behaviour.
+9. Reliable image downloading.
+10. ZIP extraction.
+11. Browser-based video editing.
+12. H.264/AAC MP4 encoding.
+Use a modular architecture separating:
+- UI.
+- Prompt parser.
+- Keyboard-based Flow prompt entry.
+- Workflow queue.
+- Generation monitoring.
+- Download manager.
+- Storage manager.
+- Project management.
+- Video editor.
+- Export engine.
+Provide useful logs all and clear error messages.
 ---
-
-# FINAL INSTRUCTION
-
-I want a complete, genuinely usable product.
-
-Do not reduce the scope to a simple prompt-pasting extension.
-
-The most important things are:
-
-1. Reliable Google Flow automation.
-2. Correct prompt-to-image tracking.
-3. Automatic downloads.
-4. Permanent local storage and an organized extension library.
-5. Carousel slide replacement.
-6. Reliable pause, resume and recovery.
-7. A proper video editor.
-8. Genuine MP4 export.
-9. Exceptional UI and UX.
-
-If a feature is technically difficult, investigate alternatives and explain the trade-offs. Do not silently remove it.
-
-
-
-Build this as a real software product, not a demonstration.
+# FINAL PRIORITIES
+The most important requirements, in order:
+1. Simple, reliable keyboard-based prompt pasting into Google Flow.
+2. Correct sequential prompt processing.
+3. Reliable generation tracking.
+4. Automatic image downloads.
+5. Permanent local storage.
+6. Carousel management and replacement.
+7. Pause, resume and recovery.
+8. Professional video editor.
+9. Genuine MP4 export.
+10. Excellent UI and UX.
+**Do not overengineer Google Flow interaction. The extension's primary job there is to paste my prompts using the keyboard, one after another. I handle the Flow project and its settings myself.**
+Build a real working product, not a demonstration. go!
